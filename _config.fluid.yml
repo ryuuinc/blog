@@ -24,6 +24,12 @@ favicon: /img/site/favicon.ico
 # Icon for Apple touch
 apple_touch_icon: /img/site/favicon.ico
 
+# Extra HTML injected into <head>
+custom_head: |
+  <link rel="preconnect" href="https://lib.baomitu.com">
+  <link rel="preconnect" href="https://at.alicdn.com">
+  <link rel="preload" href="/img/site/banner.webp" as="image" type="image/webp">
+
 # 浏览器标签页中的标题分隔符，效果： 文章名 - 站点名
 # Title separator in browser tab, eg: article - site
 tab_title_separator: ' - '
@@ -165,7 +171,7 @@ color:
 
   # 全局次级字体色（摘要、简介等位置）
   # Color of global secondary text (excerpt, introduction, etc.)
-  sec_text_color: '#718096'
+  sec_text_color: '#5c6670'
   sec_text_color_dark: '#a7a9ad'
 
   # 主面板背景色
@@ -235,8 +241,7 @@ custom_js:
 
 # 指定自定义 .css 文件路径，用法和 custom_js 相同
 # The usage is the same as custom_js
-custom_css:
-
+custom_css: /css/custom.css
 # 网页访问统计
 # Analysis of website visitors
 web_analytics: # 网页访问统计
@@ -294,6 +299,10 @@ web_analytics: # 网页访问统计
     # If true, ignore localhost & 127.0.0.1
     ignore_local: false
 
+# Canonical URL for search engines
+canonical:
+  enable: true
+
 # 对页面中的图片和评论插件进行懒加载处理，可见范围外的元素不会提前加载
 # Lazy loading of images and comment plugin on the page
 lazyload:
@@ -301,7 +310,7 @@ lazyload:
 
   # 加载时的占位图片
   # The placeholder image when loading
-  loading_img: /img/loading.gif
+  loading_img: /img/loading-small.gif
 
   # 开启后懒加载仅在文章页生效，如果自定义页面需要使用，可以在 Front-matter 里指定 `lazyload: true`
   # If true, only enable lazyload on the post page. For custom pages, you can set 'lazyload: true' in front-matter
@@ -313,7 +322,7 @@ lazyload:
 
 # 图标库，包含了大量社交类图标，主题依赖的不包含在内，因此可自行修改，详见 https://hexo.fluid-dev.com/docs/icon/
 # Icon library, which includes many social icons, does not include those theme dependent, so your can modify link by yourself. See: https://hexo.fluid-dev.com/docs/en/icon/
-iconfont: //at.alicdn.com/t/font_1736178_lbnruvf0jn.css
+iconfont: https://at.alicdn.com/t/font_1736178_lbnruvf0jn.css
 
 #---------------------------
 # 页头

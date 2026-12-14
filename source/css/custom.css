@@ -1,0 +1,31 @@
+.post-content .markdown-body a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.post-content .markdown-body a:hover {
+  text-decoration: underline;
+}
+
+html:not([data-user-color-scheme='dark']) figure.highlight td.gutter pre span.line {
+  color: #57606a;
+}
+
+html:not([data-user-color-scheme='dark']) .hljs-keyword,
+html:not([data-user-color-scheme='dark']) .hljs-selector-tag,
+html:not([data-user-color-scheme='dark']) .hljs-literal,
+html:not([data-user-color-scheme='dark']) .hljs-title,
+html:not([data-user-color-scheme='dark']) .hljs-name,
+html:not([data-user-color-scheme='dark']) .hljs-variable,
+html:not([data-user-color-scheme='dark']) .hljs-variable.language_ {
+  color: #b31d28;
+}
+
+html:not([data-user-color-scheme='dark']) .hljs-built_in,
+html:not([data-user-color-scheme='dark']) .hljs-class .hljs-title {
+  color: #9a3d00;
+}
+
+html:not([data-user-color-scheme='dark']) .code-widget {
+  color: #57606a;
+}

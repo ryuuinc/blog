@@ -5,8 +5,12 @@
 # Site
 title: 'RYUU.ONE'
 subtitle: ''
-description: ''
+description: '记录生活、技术与折腾笔记。'
 keywords:
+  - Hexo
+  - Blog
+  - 技术
+  - 生活
 author: Tienuon
 language: zh-CN
 timezone: 'Asia/Shanghai'
@@ -101,10 +105,21 @@ browsersync:
 ## Themes: https://hexo.io/themes/
 theme: fluid
 
-# Deployment
-## Docs: https://hexo.io/docs/deployment.html
-deploy:
-  type:
-  repo:
-  branch:
-  message:
+# Feed
+feed:
+  enable: true
+  type: atom
+  path: atom.xml
+  limit: 20
+  content: false
+  content_limit: 140
+  content_limit_delim: ' '
+  order_by: -date
+  autodiscovery: true
+
+# Sitemap
+sitemap:
+  path: sitemap.xml
+  rel: false
+  tags: true
+  categories: true
