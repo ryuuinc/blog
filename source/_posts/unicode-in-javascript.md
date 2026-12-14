@@ -50,7 +50,7 @@ UCS（`Universal Character Set`）通用字符集，是一个 ISO 标准，目�
 
 H = Math.floor((c - 0x10000) / 0x400) + 0xD800
 
-L = (c – 0x10000) % 0x400 + 0xDC00
+L = (c - 0x10000) % 0x400 + 0xDC00
 ```
 
 ### JS 字符处理
