@@ -1,5 +1,6 @@
 {
   "name": "blog",
+  "private": true,
   "description": "A personal Hexo blog.",
   "version": "1.0.0",
   "author": "Kaiei Chu <ryuuinc@gmail.com>",
@@ -12,25 +13,31 @@
   },
   "scripts": {
     "build": "hexo generate",
-    "deploy": "hexo deploy",
-    "start": "hexo server"
+    "start": "hexo server",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "engines": {
+    "node": ">=20.19.0"
   },
   "hexo": {
-    "version": "8.1.1"
+    "version": "8.1.2"
   },
   "dependencies": {
-    "hexo": "^8.1.1",
+    "hexo": "^8.1.2",
     "hexo-generator-archive": "^2.0.0",
     "hexo-generator-category": "^2.0.0",
+    "hexo-generator-feed": "^4.0.0",
     "hexo-generator-index": "^3.0.0",
+    "hexo-generator-sitemap": "^3.0.1",
     "hexo-generator-tag": "^2.0.0",
     "hexo-renderer-ejs": "^2.0.0",
     "hexo-renderer-marked": "^6.3.0",
     "hexo-renderer-stylus": "^2.1.0",
     "hexo-server": "^3.0.0",
-    "hexo-theme-fluid": "^1.9.8"
+    "hexo-theme-fluid": "^1.9.9"
   },
   "devDependencies": {
-    "prettier": "^3.8.1"
+    "prettier": "^3.10.2"
   }
 }
