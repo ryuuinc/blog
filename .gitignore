@@ -3,7 +3,10 @@
 .hbuilderx
 .idea
 .vscode
+.deploy_git
+db.json
 dist
-temp
 node_modules
+public
+temp
 unpackage

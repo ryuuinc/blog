@@ -1,6 +1,8 @@
 package-lock.json
 pnpm-lock.yaml
-pnpm-workspace.yaml
+db.json
 dist
-uni_modules
-unpackage
+node_modules
+public
+scaffolds
+temp
