@@ -1,4 +1,4 @@
-name: Hexo
+name: Hexo Deploy
 
 on:
   push:
@@ -6,46 +6,82 @@ on:
       - master
     paths-ignore:
       - '**/README.md'
+  workflow_dispatch:
 
-env:
-  IP: ${{ secrets.SERVER_IP }}
-  PORT: ${{ secrets.SERVER_PORT }}
-  KEY: ${{ secrets.SERVER_KEY }}
+permissions:
+  contents: read
+
+concurrency:
+  group: hexo-deploy-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   deploy:
     name: Deploy
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
-
-      - name: Install pnpm
-        uses: pnpm/action-setup@v4
+        uses: actions/checkout@v7
         with:
-          version: 9.15.4
+          persist-credentials: false
 
-      - name: Setup node version
-        uses: actions/setup-node@v6
+      - name: Install latest pnpm
+        uses: pnpm/action-setup@v6
         with:
-          node-version: 24
+          version: latest
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
           cache: 'pnpm'
 
-      - name: Configuration environment
-        run: |
-          mkdir -p ~/.ssh
-          echo "$KEY" > ~/.ssh/id_ed25519
-          chmod 600 ~/.ssh/id_ed25519
-          ssh-keyscan -t ed25519 -p $PORT $IP >> ~/.ssh/known_hosts
-
       - name: Install dependencies
-        run: |
-          pnpm i
+        run: pnpm install --frozen-lockfile
+
+      - name: Check formatting
+        run: pnpm format:check
 
       - name: Generate static files
+        run: pnpm build
+
+      - name: Configure SSH
+        env:
+          SERVER_IP: ${{ secrets.SERVER_IP }}
+          SERVER_PORT: ${{ secrets.SERVER_PORT }}
+          SERVER_KEY: ${{ secrets.SERVER_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
         run: |
-          pnpm hexo g -d
+          set -euo pipefail
+          umask 077
+          install -m 700 -d ~/.ssh
+
+          test -n "${SERVER_IP:-}"
+          test -n "${SERVER_PORT:-}"
+          test -n "${SERVER_KEY:-}"
+          test -n "${SSH_KNOWN_HOSTS:-}"
+
+          printf '%s\n' "$SERVER_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+
+          if [ "$SERVER_PORT" = "22" ]; then
+            known_host="$SERVER_IP"
+          else
+            known_host="[$SERVER_IP]:$SERVER_PORT"
+          fi
+
+          ssh-keygen -F "$known_host" -f ~/.ssh/known_hosts >/dev/null
 
       - name: Rsync to server
+        env:
+          SERVER_IP: ${{ secrets.SERVER_IP }}
+          SERVER_PORT: ${{ secrets.SERVER_PORT }}
         run: |
-          rsync -rvz -e "ssh -p $PORT" --delete public/ root@$IP:/home/wwwroot/blog/
+          set -euo pipefail
+          rsync -az --delete-after \
+            -e "ssh -i ${HOME}/.ssh/id_ed25519 -p ${SERVER_PORT} -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o HostKeyAlgorithms=ssh-ed25519" \
+            public/ "root@${SERVER_IP}:/home/wwwroot/blog/"
